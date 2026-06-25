@@ -1,0 +1,20 @@
+services:
+  oauth-proxy:
+    image: ghcr.io/hubble-ventures/better-auth-oauth-proxy:latest
+    # Or build locally instead of pulling:
+    # build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PROXY_URL: ${PROXY_URL}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      TRUSTED_ORIGINS: ${TRUSTED_ORIGINS}
+      # Optional providers — uncomment what you use:
+      # GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID}
+      # GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET}
+      # GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      # GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+      # OIDC_DISCOVERY_URL: ${OIDC_DISCOVERY_URL}
+      # OIDC_CLIENT_ID: ${OIDC_CLIENT_ID}
+      # OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET}

@@ -1,0 +1,23 @@
+{
+  "name": "better-auth-oauth-proxy",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Standalone Better Auth OAuth/SSO callback proxy for preview & non-prod environments.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts"
+  },
+  "dependencies": {
+    "better-auth": "^1.6.0",
+    "hono": "^4.6.0",
+    "@hono/node-server": "^1.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
